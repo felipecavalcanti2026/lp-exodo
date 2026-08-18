@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>ÊXODO — pare de apostar</title>
+<meta name="description" content="Exodo — aplicativo brasileiro para parar de apostar ou de consumir pornografia. Cofre em reais, parceiro no WhatsApp e autoexclusao do gov.br.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* =========================================================================
+   ÊXODO — landing page
+   Direção: "a travessia". A página começa no escuro (o cativeiro) e cruza
+   para a luz exatamente onde o produto aparece. O escuro é o problema;
+   a luz é a saída. Uma única travessia, não um gradiente decorativo.
+   Paleta herdada do projeto (verde recomeço #00B37E), com neutros de viés
+   frio-esverdeado e o dourado reservado só a número de dinheiro.
+   ========================================================================= */
+:root{
+  --void:#08090C; --deep:#0E1216; --mid:#161C22; --line-d:rgba(255,255,255,.12);
+  --paper:#ECF0EE; --paper-2:#F7F9F8; --ink:#0A0F0D; --line:#D6DEDA;
+  --mut-d:rgba(255,255,255,.60); --mut:#5C6B65;
+  --acc:#00B37E; --acc-l:#5FE3B6; --acc-d:#04654A;
+  --gold:#C79A3C; --gold-l:#E7C271; --red:#D9483C;
+  --w:1160px;
+}
+*{ box-sizing:border-box; margin:0; padding:0; }
+html{ scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
+@media (prefers-reduced-motion:reduce){ html{ scroll-behavior:auto; } *{ animation:none!important; transition:none!important; } }
+body{
+  background:var(--void); color:#fff; overflow-x:hidden; -webkit-font-smoothing:antialiased;
+  font-family:"Archivo","Helvetica Neue",-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif;
+  font-size:16px; line-height:1.6;
+}
+.serif{ font-family:"Instrument Serif",Georgia,"Times New Roman",serif; font-weight:400; letter-spacing:-.01em; }
+.mono{ font-family:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace; font-variant-numeric:tabular-nums; }
+.wrap{ width:100%; max-width:var(--w); margin:0 auto; padding:0 24px; }
+a{ color:inherit; }
+:focus-visible{ outline:2px solid var(--acc); outline-offset:3px; border-radius:4px; }
+
+/* ---------- tipografia ---------- */
+h1,h2,h3{ letter-spacing:-.025em; line-height:1.08; font-weight:700; }
+h1{ font-size:clamp(38px,6.6vw,74px); }
+h2{ font-size:clamp(28px,4.4vw,46px); line-height:1.12; text-wrap:balance; }
+h3{ font-size:clamp(18px,2.4vw,21px); line-height:1.25; }
+.eyebrow{ font-family:"JetBrains Mono",ui-monospace,Menlo,monospace; font-size:11px; font-weight:700;
+  letter-spacing:.22em; text-transform:uppercase; color:var(--acc); }
+.lead{ font-size:clamp(16px,2.1vw,19px); line-height:1.65; color:var(--mut-d); max-width:60ch; }
+.light .lead{ color:var(--mut); }
+
+/* ---------- seções ---------- */
+section{ padding:clamp(64px,9vw,116px) 0; }
+.dark{ background:var(--void); color:#fff; }
+.deep{ background:var(--deep); color:#fff; }
+.light{ background:var(--paper); color:var(--ink); }
+.light-2{ background:var(--paper-2); color:var(--ink); }
+/* a travessia: a borda entre o escuro e a luz */
+.crossing{ background:linear-gradient(180deg,var(--deep) 0%,var(--deep) 46%,var(--paper) 46%,var(--paper) 100%);
+  padding:0; }
+.crossing .band{ max-width:var(--w); margin:0 auto; padding:0 24px; }
+.crossing .plate{ background:var(--paper); border-radius:20px 20px 0 0; padding:clamp(34px,5vw,56px) clamp(24px,4vw,52px) 0;
+  color:var(--ink); box-shadow:0 -22px 60px rgba(0,0,0,.35); }
+
+/* ---------- botões ---------- */
+.btn{ display:inline-flex; align-items:center; gap:9px; padding:15px 26px; border-radius:10px;
+  font-weight:700; font-size:15px; text-decoration:none; border:1px solid transparent; cursor:pointer;
+  transition:transform .14s ease, background .14s ease, border-color .14s ease; }
+.btn-1{ background:var(--acc); color:#03251A; }
+.btn-1:hover{ background:var(--acc-l); transform:translateY(-1px); }
+.btn-2{ background:transparent; color:#fff; border-color:var(--line-d); }
+.btn-2:hover{ border-color:var(--acc); }
+.light .btn-2{ color:var(--ink); border-color:var(--line); }
+.btn-row{ display:flex; flex-wrap:wrap; gap:12px; margin-top:30px; }
+
+/* ---------- hero ---------- */
+.hero{ position:relative; padding:clamp(76px,11vw,132px) 0 clamp(50px,7vw,84px); overflow:hidden; }
+.hero:before{ content:''; position:absolute; inset:0;
+  background:radial-gradient(900px 520px at 76% -8%, rgba(0,179,126,.15), transparent 62%); pointer-events:none; }
+.hero:after{ content:''; position:absolute; inset:0; opacity:.5; pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);
+  background-size:52px 52px; }
+.hero .wrap{ position:relative; }
+.brand{ display:flex; align-items:center; gap:11px; margin-bottom:clamp(40px,6vw,64px); }
+.brand .mark{ width:32px; height:32px; border-radius:8px; border:1.5px solid var(--acc);
+  display:flex; align-items:center; justify-content:center; }
+.brand .mark span{ display:block; width:11px; height:11px; border-right:1.5px solid var(--acc); border-top:1.5px solid var(--acc); transform:rotate(45deg) translate(-1px,1px); }
+.brand b{ font-size:19px; letter-spacing:.06em; font-weight:700; }
+.brand i{ font-style:normal; font-family:"JetBrains Mono",monospace; font-size:10px; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--mut-d); border-left:1px solid var(--line-d); padding-left:11px; margin-left:3px; }
+.hero h1{ max-width:16ch; margin:18px 0 22px; }
+.hero h1 em{ font-style:normal; color:var(--acc-l); }
+.switch{ display:inline-flex; padding:4px; border:1px solid var(--line-d); border-radius:11px; gap:4px; margin-bottom:26px; }
+.switch button{ background:none; border:0; color:var(--mut-d); font:inherit; font-size:13.5px; font-weight:600;
+  padding:9px 17px; border-radius:8px; cursor:pointer; transition:background .14s ease,color .14s ease; }
+.switch button[aria-pressed="true"]{ background:rgba(0,179,126,.15); color:var(--acc-l); }
+.note-hero{ margin-top:22px; font-size:13px; color:var(--mut-d); display:flex; align-items:center; gap:8px; }
+.note-hero b{ color:#fff; font-weight:600; }
+
+/* ---------- faixa de dados ---------- */
+.strip{ border-top:1px solid var(--line-d); border-bottom:1px solid var(--line-d); background:rgba(255,255,255,.02); }
+.strip .wrap{ padding-top:26px; padding-bottom:26px; }
+.strip .lbl{ font-family:"JetBrains Mono",monospace; font-size:10px; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--mut-d); margin-bottom:16px; }
+.strip .row{ display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:22px; }
+.strip .n{ font-family:"JetBrains Mono",monospace; font-size:clamp(22px,3.2vw,30px); font-weight:700; color:#fff; letter-spacing:-.03em; }
+.strip .d{ font-size:12.5px; color:var(--mut-d); margin-top:6px; line-height:1.5; }
+.strip .d cite{ font-style:normal; color:rgba(255,255,255,.4); }
+
+/* ---------- calculadora ---------- */
+.calc{ display:grid; grid-template-columns:1fr 1fr; gap:clamp(24px,4vw,56px); align-items:start; margin-top:38px; }
+@media (max-width:820px){ .calc{ grid-template-columns:1fr; } }
+.calc-in label{ display:block; font-size:13.5px; color:var(--mut-d); margin-bottom:14px; }
+.calc-in .val{ font-family:"JetBrains Mono",monospace; font-size:clamp(36px,6vw,54px); font-weight:700;
+  color:#fff; letter-spacing:-.06em; line-height:1; word-spacing:-.22em; }
+.calc-in .per{ font-size:14px; color:var(--mut-d); margin-left:8px; letter-spacing:0; }
+input[type=range]{ -webkit-appearance:none; appearance:none; width:100%; height:5px; border-radius:99px;
+  background:rgba(255,255,255,.16); margin:26px 0 10px; cursor:pointer; }
+input[type=range]::-webkit-slider-thumb{ -webkit-appearance:none; width:24px; height:24px; border-radius:50%;
+  background:var(--acc); border:3px solid var(--void); cursor:pointer; }
+input[type=range]::-moz-range-thumb{ width:24px; height:24px; border-radius:50%; background:var(--acc);
+  border:3px solid var(--void); cursor:pointer; }
+.ticks{ display:flex; justify-content:space-between; font-family:"JetBrains Mono",monospace; font-size:10.5px; color:rgba(255,255,255,.34); }
+.calc-out{ border:1px solid var(--line-d); border-radius:16px; overflow:hidden; }
+.calc-out .r{ display:flex; justify-content:space-between; align-items:baseline; gap:16px;
+  padding:19px 22px; border-bottom:1px solid var(--line-d); }
+.calc-out .r:last-child{ border-bottom:0; }
+.calc-out .r span{ font-size:14px; color:var(--mut-d); }
+.calc-out .r b{ font-family:"JetBrains Mono",monospace; font-size:clamp(19px,2.8vw,25px); font-weight:700; letter-spacing:-.03em; }
+.calc-out .r.loss b{ color:var(--red); }
+.calc-out .r.gain{ background:rgba(0,179,126,.10); }
+.calc-out .r.gain b{ color:var(--acc-l); }
+.calc-note{ margin-top:16px; font-size:13.5px; line-height:1.6; color:var(--mut-d);
+  border-left:2px solid var(--acc); padding-left:14px; }
+.calc-note b{ color:#fff; }
+
+/* ---------- passos ---------- */
+.steps{ display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-top:42px; }
+@media (max-width:980px){ .steps{ grid-template-columns:repeat(2,1fr); } }
+@media (max-width:560px){ .steps{ grid-template-columns:1fr; } }
+.step{ border:1px solid var(--line); border-radius:14px; padding:24px; background:#fff; display:flex; flex-direction:column; }
+.step .k{ font-family:"JetBrains Mono",monospace; font-size:10.5px; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--acc-d); margin-bottom:14px; }
+.step h3{ margin-bottom:10px; }
+.step p{ font-size:14px; line-height:1.6; color:var(--mut); }
+.step.hi{ background:var(--ink); border-color:var(--ink); }
+.step.hi h3{ color:#fff; } .step.hi p{ color:rgba(255,255,255,.66); } .step.hi .k{ color:var(--acc-l); }
+
+/* ---------- features ---------- */
+.feats{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:42px; }
+@media (max-width:980px){ .feats{ grid-template-columns:repeat(2,1fr); } }
+@media (max-width:620px){ .feats{ grid-template-columns:1fr; } }
+.feat{ border:1px solid var(--line); border-radius:14px; padding:26px; background:#fff; }
+.feat .ico{ width:40px; height:40px; border-radius:11px; background:var(--paper); border:1px solid var(--line);
+  display:flex; align-items:center; justify-content:center; margin-bottom:17px; color:var(--acc-d); }
+.feat h3{ margin-bottom:9px; font-size:18px; }
+.feat p{ font-size:14px; line-height:1.6; color:var(--mut); }
+.feat .tag{ display:inline-block; margin-top:13px; font-family:"JetBrains Mono",monospace; font-size:9.5px;
+  letter-spacing:.1em; text-transform:uppercase; padding:4px 9px; border-radius:5px; }
+.t-bet{ background:#FBF3E2; color:#8A6A22; } .t-porn{ background:#F0ECFD; color:#5B3FC4; }
+.t-both{ background:#E4F6EF; color:var(--acc-d); }
+
+/* ---------- privacidade ---------- */
+.priv{ display:grid; grid-template-columns:repeat(2,1fr); gap:14px; margin-top:38px; }
+@media (max-width:760px){ .priv{ grid-template-columns:1fr; } }
+.priv div{ display:flex; gap:14px; padding:19px 21px; border:1px solid var(--line-d); border-radius:13px; background:rgba(255,255,255,.03); }
+.priv .x{ flex:none; width:22px; height:22px; border-radius:50%; border:1.5px solid var(--acc);
+  display:flex; align-items:center; justify-content:center; color:var(--acc); font-size:12px; font-weight:700; }
+.priv p{ font-size:14px; line-height:1.55; color:var(--mut-d); }
+.priv p b{ color:#fff; display:block; margin-bottom:3px; font-weight:600; }
+
+/* ---------- placeholder de prova social ---------- */
+.slot{ border:2px dashed var(--line); border-radius:16px; padding:clamp(28px,4vw,44px); background:transparent; margin-top:36px; }
+.slot .lbl{ display:inline-block; font-family:"JetBrains Mono",monospace; font-size:10px; letter-spacing:.14em;
+  text-transform:uppercase; color:#8A6A22; background:#FBF3E2; padding:5px 10px; border-radius:5px; margin-bottom:18px; }
+.slot h3{ margin-bottom:10px; }
+.slot p{ font-size:14.5px; line-height:1.65; color:var(--mut); max-width:70ch; }
+.slot .cards{ display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:24px; }
+@media (max-width:760px){ .slot .cards{ grid-template-columns:1fr; } }
+.slot .cards div{ border:1px dashed var(--line); border-radius:11px; padding:20px; min-height:118px;
+  display:flex; align-items:center; justify-content:center; text-align:center;
+  font-family:"JetBrains Mono",monospace; font-size:11px; color:#9AA8A2; line-height:1.7; }
+
+/* ---------- preço ---------- */
+.plans{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:42px; align-items:stretch; }
+@media (max-width:860px){ .plans{ grid-template-columns:1fr; } }
+.plan{ border:1px solid var(--line); border-radius:16px; padding:30px 26px; background:#fff; display:flex; flex-direction:column; }
+.plan.best{ border:2px solid var(--acc); position:relative; }
+.plan .flag{ position:absolute; top:-11px; left:26px; background:var(--acc); color:#03251A;
+  font-family:"JetBrains Mono",monospace; font-size:9.5px; font-weight:700; letter-spacing:.1em;
+  text-transform:uppercase; padding:5px 11px; border-radius:5px; }
+.plan .nm{ font-family:"JetBrains Mono",monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--mut); }
+.plan .pr{ font-size:38px; font-weight:700; letter-spacing:-.04em; margin:14px 0 4px; }
+.plan .pr small{ font-size:15px; font-weight:500; color:var(--mut); letter-spacing:0; }
+.plan .sub{ font-size:13px; color:var(--mut); margin-bottom:20px; }
+.plan ul{ list-style:none; margin-bottom:24px; }
+.plan li{ font-size:14px; line-height:1.5; padding-left:22px; position:relative; margin-bottom:10px; color:#33403A; }
+.plan li:before{ content:'✓'; position:absolute; left:0; color:var(--acc-d); font-weight:700; }
+.plan .btn{ margin-top:auto; justify-content:center; }
+
+/* ---------- faq ---------- */
+.faq{ margin-top:38px; border-top:1px solid var(--line); }
+.faq details{ border-bottom:1px solid var(--line); }
+.faq summary{ cursor:pointer; padding:21px 40px 21px 0; font-size:16.5px; font-weight:600; position:relative; list-style:none; }
+.faq summary::-webkit-details-marker{ display:none; }
+.faq summary:after{ content:'+'; position:absolute; right:6px; top:19px; font-size:22px; color:var(--acc-d); font-weight:400; }
+.faq details[open] summary:after{ content:'−'; }
+.faq p{ font-size:14.5px; line-height:1.7; color:var(--mut); padding:0 40px 24px 0; max-width:78ch; }
+
+/* ---------- cta final ---------- */
+.final{ text-align:center; }
+.final h2{ max-width:19ch; margin:0 auto 20px; }
+.final .lead{ margin:0 auto; text-align:center; }
+.final .btn-row{ justify-content:center; }
+
+/* ---------- rodapé ---------- */
+footer{ background:var(--void); color:#fff; padding:56px 0 44px; border-top:1px solid var(--line-d); }
+.help{ border:1px solid rgba(217,72,60,.35); background:rgba(217,72,60,.07); border-radius:13px;
+  padding:20px 22px; margin-bottom:34px; }
+.help b{ display:block; font-size:14px; margin-bottom:8px; }
+.help p{ font-size:13.5px; line-height:1.65; color:var(--mut-d); }
+.help a{ color:var(--acc-l); }
+.fgrid{ display:flex; flex-wrap:wrap; gap:24px 44px; justify-content:space-between; align-items:flex-start; }
+.fgrid p{ font-size:12.5px; line-height:1.7; color:rgba(255,255,255,.42); max-width:56ch; }
+.fgrid nav{ display:flex; flex-wrap:wrap; gap:8px 22px; }
+.fgrid nav a{ font-size:13px; color:rgba(255,255,255,.62); text-decoration:none; }
+.fgrid nav a:hover{ color:var(--acc-l); }
+.disc{ margin-top:30px; padding-top:24px; border-top:1px solid var(--line-d);
+  font-size:11.5px; line-height:1.75; color:rgba(255,255,255,.34); }
+</style>
+
+</head>
+<body>
+<!-- ===================== HERO ===================== -->
+<section class="hero dark" style="padding-bottom:0;">
+  <div class="wrap">
+    <div class="brand">
+      <div class="mark"><span></span></div>
+      <b>ÊXODO</b>
+      <i>nome de trabalho</i>
+    </div>
+
+    <div class="eyebrow">Apostas e pornografia · Brasil</div>
+
+    <div class="switch" role="group" aria-label="Escolha o trilho" style="margin-top:20px;">
+      <button type="button" data-trilho="bet" aria-pressed="true">Quero parar de apostar</button>
+      <button type="button" data-trilho="porn" aria-pressed="false">Quero parar com pornografia</button>
+    </div>
+
+    <h1 id="h1">Você não precisa parar para sempre.<br><em id="h1b">Só não precisa apostar hoje.</em></h1>
+
+    <p class="lead" id="sub">Todo dia o Êxodo mostra duas coisas: quanto dinheiro voltou para o seu bolso e quem está do seu lado. Sem sermão, sem promessa de cura, e sem guardar o que você escreve.</p>
+
+    <div class="btn-row">
+      <a class="btn btn-1" href="#preco">Fazer o teste de 2 minutos</a>
+      <a class="btn btn-2" href="#como">Ver como funciona</a>
+    </div>
+
+    <p class="note-hero"><b>Grátis para sempre</b> a parte que você usa na hora do impulso. Você paga só se quiser ir mais fundo.</p>
+  </div>
+</section>
+
+<!-- ===================== FAIXA DE DADOS ===================== -->
+<section class="strip dark" style="padding:0;">
+  <div class="wrap">
+    <div class="lbl">O tamanho do problema no Brasil — números do país, não do app</div>
+    <div class="row">
+      <div>
+        <div class="n">R$ 30 bi</div>
+        <div class="d">Por mês em apostas online. Alta de mais de 500% desde jan/2023.<br><cite>Banco Central e CNC</cite></div>
+      </div>
+      <div>
+        <div class="n">10,9 milhões</div>
+        <div class="d">Brasileiros de 14 anos ou mais com jogo problemático — 6,8% dessa população.<br><cite>UNIFESP · LENAD III</cite></div>
+      </div>
+      <div>
+        <div class="n">R$ 3 bi</div>
+        <div class="d">Saíram do Bolsa Família para bets em um único mês, de 5 milhões de beneficiários.<br><cite>Banco Central</cite></div>
+      </div>
+      <div>
+        <div class="n">4º do mundo</div>
+        <div class="d">Posição do Brasil no consumo de conteúdo adulto. Era 10º até 2023.<br><cite>Relatórios anuais de tráfego</cite></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CALCULADORA ===================== -->
+<section class="deep">
+  <div class="wrap">
+    <div class="eyebrow">A conta que ninguém faz</div>
+    <h2 style="margin:16px 0 14px; max-width:20ch;">Você sabe quanto perdeu. Só nunca somou.</h2>
+    <p class="lead">Arrasta e vê. Não é estimativa nossa — é a sua conta, com o número que você mesmo colocar.</p>
+
+    <div class="calc">
+      <div class="calc-in">
+        <label for="gasto">Quanto você põe em aposta por mês, em média?</label>
+        <div><span class="val" id="gastoTxt">R$ 300</span><span class="per">por mês</span></div>
+        <input type="range" id="gasto" min="50" max="3000" step="50" value="300"
+               aria-label="Gasto mensal com apostas em reais">
+        <div class="ticks"><span>R$ 50</span><span>R$ 1.500</span><span>R$ 3.000</span></div>
+        <p class="calc-note" id="nota"><b>A assinatura anual custa R$ 149,90.</b> No seu ritmo, <b id="dias">15 dias</b> sem apostar já pagam o ano inteiro. O resto fica com você.</p>
+      </div>
+
+      <div class="calc-out">
+        <div class="r loss"><span>Em 12 meses</span><b id="ano">R$ 3.600</b></div>
+        <div class="r loss"><span>Em 5 anos</span><b id="cinco">R$ 18.000</b></div>
+        <div class="r gain"><span>Em 90 dias no Cofre</span><b id="cofre">R$ 900</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== A TRAVESSIA ===================== -->
+<section class="crossing">
+  <div class="band">
+    <div class="plate">
+      <div class="eyebrow" style="color:var(--acc-d);">Como funciona</div>
+      <h2 style="margin:16px 0 14px; max-width:22ch;">Quatro momentos. O terceiro é o que decide.</h2>
+      <p class="lead" style="color:var(--mut);">O aplicativo inteiro existe para funcionar em quatro situações. Se ele acertar essas quatro, acertou.</p>
+
+      <div class="steps">
+        <div class="step">
+          <div class="k">Momento 1 · o primeiro dia</div>
+          <h3>Você descobre o tamanho</h3>
+          <p>Oito perguntas sobre você, nenhuma sobre o app. No fim, um número: quanto isso custa por ano. Depois você assina um compromisso e grava vinte segundos de voz dizendo por que decidiu parar.</p>
+        </div>
+        <div class="step">
+          <div class="k">Momento 2 · o dia comum</div>
+          <h3>Trinta segundos por dia</h3>
+          <p>Uma notificação no seu horário de maior risco. Você abre, vê o Cofre subindo, faz o check-in de hoje e fecha. É para ser rápido — quem precisa de meia hora de app por dia desiste na segunda semana.</p>
+        </div>
+        <div class="step hi">
+          <div class="k">Momento 3 · o impulso</div>
+          <h3>O botão "Tô quase"</h3>
+          <p>Um toque, direto da tela bloqueada. Toca o áudio que você gravou no primeiro dia — a sua voz, não a de um coach. Se quiser, avisa a pessoa que você escolheu. Ninguém tira foto de você.</p>
+        </div>
+        <div class="step">
+          <div class="k">Momento 4 · a recaída</div>
+          <h3>O contador não zera</h3>
+          <p>Você registra sem tela de fracasso. A gente pergunta o que veio antes, oferece o seu parceiro e devolve um plano de 48 horas. O total de dias limpos continua lá. A árvore ganha uma cicatriz e segue de pé.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== O QUE TEM DENTRO ===================== -->
+<section class="light">
+  <div class="wrap">
+    <div class="eyebrow" style="color:var(--acc-d);">O que tem dentro</div>
+    <h2 style="margin:16px 0 14px; max-width:20ch;">Seis coisas que os outros aplicativos não têm</h2>
+    <p class="lead">Não é lista de recurso. É o que a gente construiu depois de olhar o que já existe e ver o que faltava.</p>
+
+    <div class="feats">
+      <div class="feat">
+        <div class="ico"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3.5" y="6.5" width="17" height="13" rx="2.5"/><path d="M12 11.5v3"/><circle cx="12" cy="10.6" r=".9" fill="currentColor" stroke="none"/></svg></div>
+        <h3>O Cofre</h3>
+        <p>O dinheiro que iria para a aposta aparece somado, todo dia, em reais. Com equivalência de verdade: "isso é a conta de luz de dois meses".</p>
+        <span class="tag t-bet">Trilho apostas</span>
+      </div>
+      <div class="feat">
+        <div class="ico"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 3.2l7.5 3v5.3c0 4.2-3 7.6-7.5 9.3-4.5-1.7-7.5-5.1-7.5-9.3V6.2z"/><path d="M9 15l6-6"/></svg></div>
+        <h3>Autoexclusão do gov.br, guiada</h3>
+        <p>Um pedido só bloqueia você em todas as casas autorizadas de uma vez, por força de lei. É gratuito, existe desde 2025, e quase ninguém sabe. A gente te leva pelo passo a passo.</p>
+        <span class="tag t-bet">Trilho apostas</span>
+      </div>
+      <div class="feat">
+        <div class="ico"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="7" cy="8" r="2.6"/><circle cx="17" cy="8" r="2.6"/><path d="M3 19c0-2.6 1.8-4.2 4-4.2s4 1.6 4 4.2M13 19c0-2.6 1.8-4.2 4-4.2s4 1.6 4 4.2"/></svg></div>
+        <h3>Parceiro no WhatsApp</h3>
+        <p>Você escolhe uma pessoa de confiança. Quando aperta "Tô quase", ela recebe uma mensagem. Ela não precisa instalar nada, e você decide o que é enviado.</p>
+        <span class="tag t-both">Os dois trilhos</span>
+      </div>
+      <div class="feat">
+        <div class="ico"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 12v1M8 8.5v8M12 5v14M16 8.5v8M20 12v1"/></svg></div>
+        <h3>O áudio do dia 1</h3>
+        <p>Vinte segundos gravados por você, no dia em que decidiu. É o que toca no momento do impulso. A gravação fica no seu aparelho e nunca sai dele.</p>
+        <span class="tag t-both">Os dois trilhos</span>
+      </div>
+      <div class="feat">
+        <div class="ico"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 21V8"/><path d="M12 12.5c0-3 2.2-5.2 5.2-5.2 0 3-2.2 5.2-5.2 5.2z"/><path d="M12 15c0-2.6-1.9-4.5-4.5-4.5 0 2.6 1.9 4.5 4.5 4.5z"/><path d="M10.4 17.4h3.2"/></svg></div>
+        <h3>Recaída sem zerar tudo</h3>
+        <p>Dois contadores: a sequência atual, que zera, e o total de dias limpos, que nunca zera. Depois de uma queda, o número que fica em destaque é o segundo.</p>
+        <span class="tag t-both">Os dois trilhos</span>
+      </div>
+      <div class="feat">
+        <div class="ico"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12z"/><path d="M4 20L20 4"/></svg></div>
+        <h3>Modo discreto</h3>
+        <p>Ícone e nome neutros na tela do celular, senha na abertura e notificação sem texto revelador. Celular no Brasil é semipúblico — e a gente sabe disso.</p>
+        <span class="tag t-both">Os dois trilhos</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PRIVACIDADE ===================== -->
+<section class="dark">
+  <div class="wrap">
+    <div class="eyebrow">Privacidade</div>
+    <h2 style="margin:16px 0 14px; max-width:19ch;">O que a gente <em class="serif" style="color:var(--acc-l);">não</em> guarda sobre você</h2>
+    <p class="lead">Em março de 2026, o maior aplicativo do mundo nessa categoria vazou dados íntimos de mais de 600 mil pessoas — idade, frequência e relatos pessoais. A falha tinha sido avisada meses antes. Um em cada seis afetados era menor de idade.</p>
+    <p class="lead" style="margin-top:16px;">A gente construiu este produto a partir dessa notícia. Estes quatro compromissos são decisões de arquitetura, não frases de política de privacidade:</p>
+
+    <div class="priv">
+      <div><span class="x">✓</span><p><b>Cadastro sem identidade</b>Sem e-mail e sem telefone obrigatórios. Sua conta não precisa saber quem você é.</p></div>
+      <div><span class="x">✓</span><p><b>As respostas ficam no aparelho</b>O teste é calculado no seu celular. O servidor recebe a faixa de resultado, nunca o que você respondeu.</p></div>
+      <div><span class="x">✓</span><p><b>Zero rastreamento de anúncio</b>Nenhum código de publicidade dentro do app. Seu comportamento não é vendido, alugado nem cruzado.</p></div>
+      <div><span class="x">✓</span><p><b>Apagar é apagar</b>Um botão dentro do app apaga tudo, sem falar com suporte, com confirmação por escrito do que foi apagado.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PROVA SOCIAL (PLACEHOLDER) ===================== -->
+<section class="light-2">
+  <div class="wrap">
+    <div class="eyebrow" style="color:var(--acc-d);">Quem já atravessou</div>
+    <h2 style="margin:16px 0 14px; max-width:22ch;">Aqui entram depoimentos reais — depois do beta</h2>
+
+    <div class="slot">
+      <span class="lbl">Área reservada · não publicar vazia</span>
+      <h3>Por que esta seção está em branco de propósito</h3>
+      <p>Todo concorrente abre a página com "84% relataram melhora" e "62% de taxa de sucesso" — números que nenhum deles publicou como foram medidos. A gente não vai inventar prova social antes de ter usuário. Esta área é preenchida ao fim do beta fechado, com três depoimentos em vídeo vertical de pessoas reais, com anonimato preservado por voz e silhueta quando for o caso.</p>
+      <div class="cards">
+        <div>DEPOIMENTO 1<br>vídeo vertical · trilho apostas</div>
+        <div>DEPOIMENTO 2<br>vídeo vertical · trilho pornografia</div>
+        <div>DEPOIMENTO 3<br>familiar de quem parou</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PREÇO ===================== -->
+<section class="light" id="preco">
+  <div class="wrap">
+    <div class="eyebrow" style="color:var(--acc-d);">Preço</div>
+    <h2 style="margin:16px 0 14px; max-width:20ch;">A parte que salva o seu dia é de graça</h2>
+    <p class="lead">Você não precisa pagar para usar o botão na hora do impulso. Paga se quiser o Cofre, o parceiro e o acompanhamento completo.</p>
+
+    <div class="plans">
+      <div class="plan">
+        <div class="nm">Grátis para sempre</div>
+        <div class="pr">R$ 0</div>
+        <div class="sub">Sem cartão, sem prazo</div>
+        <ul>
+          <li>Contador de dias limpos</li>
+          <li>Botão "Tô quase" com o seu áudio</li>
+          <li>Registro de recaída</li>
+          <li>Canais de ajuda em um toque</li>
+        </ul>
+        <a class="btn btn-2" href="#">Começar agora</a>
+      </div>
+
+      <div class="plan best">
+        <span class="flag">Mais escolhido</span>
+        <div class="nm">Anual</div>
+        <div class="pr">R$ 149,90 <small>/ano</small></div>
+        <div class="sub">R$ 12,49 por mês · 7 dias grátis</div>
+        <ul>
+          <li>Tudo do plano grátis</li>
+          <li>Cofre em reais e calculadora</li>
+          <li>Parceiro de responsabilidade no WhatsApp</li>
+          <li>Autoexclusão do gov.br guiada</li>
+          <li>Bloqueio da lista oficial de casas</li>
+          <li>Modo discreto e plano de 48 horas</li>
+        </ul>
+        <a class="btn btn-1" href="#">Testar 7 dias grátis</a>
+      </div>
+
+      <div class="plan">
+        <div class="nm">Anual no Pix</div>
+        <div class="pr">R$ 129 <small>à vista</small></div>
+        <div class="sub">Sem cartão de crédito</div>
+        <ul>
+          <li>Tudo do plano anual</li>
+          <li>Pagamento por Pix, à vista</li>
+          <li>Sem cobrança recorrente</li>
+          <li>Cancelamento não se aplica</li>
+        </ul>
+        <a class="btn btn-2" href="#">Pagar com Pix</a>
+      </div>
+    </div>
+
+    <p class="lead" style="margin-top:26px; font-size:14px;">Também existe o plano mensal, a R$ 24,90. Cancelamento em dois toques, dentro do app, sem falar com ninguém.</p>
+  </div>
+</section>
+
+<!-- ===================== FAQ ===================== -->
+<section class="light-2" id="como">
+  <div class="wrap">
+    <div class="eyebrow" style="color:var(--acc-d);">Perguntas</div>
+    <h2 style="margin:16px 0 6px; max-width:18ch;">O que as pessoas perguntam antes de instalar</h2>
+
+    <div class="faq">
+      <details open>
+        <summary>Alguém vai descobrir que eu uso isso?</summary>
+        <p>Não, se você não quiser. O modo discreto troca o nome e o ícone do aplicativo na sua tela, pede senha para abrir e manda notificação sem texto revelador. O cadastro não exige e-mail nem telefone. E o parceiro de responsabilidade só recebe alguma coisa se você configurar e autorizar.</p>
+      </details>
+      <details>
+        <summary>Isso funciona mesmo? Vocês curam o vício?</summary>
+        <p>Não. Nenhum aplicativo cura dependência, e desconfie de quem disser que cura. O Êxodo faz três coisas: coloca fricção entre você e o impulso, mostra o resultado em dinheiro e coloca uma pessoa de verdade do seu lado. Para quadro grave, o caminho é tratamento — e a gente te mostra onde, de graça, dentro do app.</p>
+      </details>
+      <details>
+        <summary>Vocês vão vender ou vazar meus dados?</summary>
+        <p>Não existe código de publicidade dentro do aplicativo, então não há o que vender. O teste de entrada é calculado no seu próprio aparelho e o servidor recebe apenas a faixa de resultado. Seus áudios e o seu diário não saem do celular. Antes de publicar, contratamos um teste de invasão externo.</p>
+      </details>
+      <details>
+        <summary>Eu recaí. Perco tudo?</summary>
+        <p>Não. Existem dois contadores: a sequência atual, que zera, e o total de dias limpos, que nunca zera. Depois de uma recaída, o número em destaque na tela é o total — porque ele é a verdade sobre o seu ano, e a sequência é só a verdade sobre a sua semana.</p>
+      </details>
+      <details>
+        <summary>O que é a autoexclusão do gov.br?</summary>
+        <p>Desde a regulamentação das apostas, existe um sistema oficial em que você pede para ser bloqueado e passa a ficar impedido de apostar em todas as casas autorizadas do país de uma vez. É gratuito e tem efeito legal. A maior parte dos apostadores não sabe que existe. O app te conduz pelo processo e marca o dia como uma conquista.</p>
+      </details>
+      <details>
+        <summary>Preciso de cartão de crédito?</summary>
+        <p>Não. Dá para pagar o ano à vista no Pix, por R$ 129, sem cobrança recorrente. E a parte que você usa no momento do impulso — o contador, o botão e o áudio — é gratuita para sempre.</p>
+      </details>
+      <details>
+        <summary>Serve para pornografia também, ou só para apostas?</summary>
+        <p>Serve para os dois. Você escolhe o seu caminho quando entra e o aplicativo inteiro se ajusta: linguagem, conteúdo, marcos e horários de alerta. Você não vê o outro caminho a menos que ative. Quem tem as duas questões pode ligar a segunda depois de trinta dias.</p>
+      </details>
+      <details>
+        <summary>Minha esposa (ou minha mãe) pode comprar para mim?</summary>
+        <p>Ainda não, mas está no plano. Sabemos que muitas vezes quem procura ajuda primeiro é quem convive, e não quem aposta. O plano presente e o plano família entram na segunda fase.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CTA FINAL ===================== -->
+<section class="dark final">
+  <div class="wrap">
+    <div class="eyebrow">Começar</div>
+    <h2 class="serif" style="margin:18px 0 18px; font-size:clamp(32px,5.4vw,56px); font-weight:400;">Ninguém para para sempre.<br>Todo mundo para hoje.</h2>
+    <p class="lead">Dois minutos de teste. Nenhum cadastro. No fim você vê o seu número — e decide o que faz com ele.</p>
+    <div class="btn-row">
+      <a class="btn btn-1" href="#preco">Fazer o teste de 2 minutos</a>
+      <a class="btn btn-2" href="#preco">Ver os planos</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== RODAPÉ ===================== -->
+<footer>
+  <div class="wrap">
+    <div class="help">
+      <b>Se você está em sofrimento agora, procure ajuda humana.</b>
+      <p><b>CVV — 188</b>, ligação gratuita, 24 horas, sigilosa · <b>CAPS AD</b>, atendimento gratuito pelo SUS na sua cidade · <b>Jogadores Anônimos</b>, grupos presenciais em pelo menos 16 capitais e encontros on-line. Nenhum aplicativo substitui atendimento profissional.</p>
+    </div>
+
+    <div class="fgrid">
+      <div>
+        <div class="brand" style="margin-bottom:14px;">
+          <div class="mark"><span></span></div><b>ÊXODO</b>
+        </div>
+        <p>Aplicativo brasileiro para quem quer parar de apostar ou de consumir pornografia. Feito no Brasil, em português, com preço em real e pagamento por Pix.</p>
+      </div>
+      <nav aria-label="Rodapé">
+        <a href="#como">Como funciona</a>
+        <a href="#preco">Preço</a>
+        <a href="#">Privacidade</a>
+        <a href="#">Termos de uso</a>
+        <a href="#">Suporte</a>
+        <a href="#">Onde buscar ajuda</a>
+      </nav>
+    </div>
+
+    <p class="disc">
+      Página de demonstração — projeto em desenvolvimento, nome de trabalho, sem oferta comercial vigente. Preços e recursos são propostas de escopo e podem mudar.<br>
+      O Êxodo não é serviço de saúde, não realiza diagnóstico e não substitui acompanhamento médico ou psicológico. Conteúdo destinado a maiores de 18 anos.<br>
+      Dados de mercado citados nesta página: Banco Central do Brasil, Confederação Nacional do Comércio, UNIFESP (LENAD III) e relatórios anuais públicos de tráfego. O caso de vazamento citado foi divulgado pela 404 Media e pela Cybernews em março de 2026.
+    </p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var fmt = new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
+  var slider = document.getElementById('gasto');
+  var el = {
+    gasto: document.getElementById('gastoTxt'), ano: document.getElementById('ano'),
+    cinco: document.getElementById('cinco'), cofre: document.getElementById('cofre'),
+    dias: document.getElementById('dias')
+  };
+  function calc(){
+    var m = +slider.value;
+    el.gasto.textContent = fmt.format(m);
+    el.ano.textContent   = fmt.format(m * 12);
+    el.cinco.textContent = fmt.format(m * 60);
+    el.cofre.textContent = fmt.format(m * 3);
+    var dias = Math.max(1, Math.ceil(149.9 / (m / 30)));
+    el.dias.textContent = dias === 1 ? '1 dia' : dias + ' dias';
+  }
+  slider.addEventListener('input', calc); calc();
+
+  // troca de trilho no hero
+  var COPY = {
+    bet: { h1:'Você não precisa parar para sempre.', h1b:'Só não precisa apostar hoje.',
+           sub:'Todo dia o Êxodo mostra duas coisas: quanto dinheiro voltou para o seu bolso e quem está do seu lado. Sem sermão, sem promessa de cura, e sem guardar o que você escreve.' },
+    porn:{ h1:'Você não precisa parar para sempre.', h1b:'Só não precisa hoje.',
+           sub:'Todo dia o Êxodo mostra duas coisas: quantos dias você já somou e quem está do seu lado na hora difícil. Sem câmera no seu rosto, sem sermão e sem guardar o que você escreve.' }
+  };
+  document.querySelectorAll('.switch button').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('.switch button').forEach(function(x){ x.setAttribute('aria-pressed','false'); });
+      b.setAttribute('aria-pressed','true');
+      var c = COPY[b.dataset.trilho];
+      document.getElementById('h1').firstChild.textContent = c.h1;
+      document.getElementById('h1b').textContent = c.h1b;
+      document.getElementById('sub').textContent = c.sub;
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
